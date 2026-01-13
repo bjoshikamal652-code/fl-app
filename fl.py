@@ -1,58 +1,60 @@
-from flask import Flask, request, session
-
+from flask import Flask, request, session, redirect, url_for, render_template
 app = Flask(__name__)
 app.secret_key = "kamalj123"
 
-users = []
+users = {}
 
-@app.route('/register', methods = ['POST'])
+@app.route('/')
+def root():
+    return render_template('index.html', page='user_reg')
+
+@app.route('/register', methods = ['GET', 'POST'])
 def user_reg():
-    email = request.form.get('email')
-    contact_number = request.form.get('contact_number')
-    if email:
-         session['email'] = email
-         users.append(email)
-    if contact_number:
-        session['contact_number'] = contact_number
-        users.append(contact_number)
-    if email or contact_number:
-        return f"user registered {email or contact_number}"
-    return "email or contact_number required"
+    if request.method == 'POST':
+        email = request.form.get('email')
+        password = request.form.get('password')
+        if email and password:
+            if email in users:  
+                return render_template('index.html', page='user_reg', msg="User already registered")
+            users[email] = password
+            session['email'] = email
+            return redirect(url_for('user_log'))
+        return render_template('index.html', page='user_reg', msg="Email and password required")
+    return render_template('index.html', page='user_reg')
 
-@app.route('/login', methods=['POST'])
+@app.route('/login', methods=['GET', 'POST'])
 def user_log():
-    email = request.form.get('email')
-    contact_number = request.form.get('contact_number')
-
-    if session.get('email') and email == session.get('email'):
-        return f"user logged in {email}"
-    if session.get('contact_number') and contact_number == session.get('contact_number'):
-        return f"user logged in {contact_number}"
-    return "user not registered"
+    if request.method == 'POST':
+        email = request.form.get('email')
+        password = request.form.get('password')
+        if email in users and users[email] == password:
+            session['email'] = email
+            return redirect(url_for('user_hom'))
+        return render_template('index.html', page='user_log', msg="Invalid credentials")
+    return render_template('index.html', page='user_log')
 
 @app.route('/home', methods=['GET'])
 def user_hom():
-    email = request.args.get('email')
-    contact_number = request.args.get('contact_number')
-
-    if session.get('email') and email == session.get('email'):
-        return f"Welcome user {email}"
-    if session.get('contact_number') and contact_number == session.get('contact_number'):
-        return f"Welcome user {contact_number}"
-    return "user needs to login"
+    if session.get('email'):
+        return render_template('index.html', page='user_hom',
+            msg="Welcome to Flask Authentication System!\n\n"
+                "This is a full-stack web application built using Python's Flask framework, implementing secure session-based user authentication.\n\n"
+                "The project demonstrates core web development concepts including user registration, login functionality, protected routes, and session management.\n\n"
+                "Features:\n"
+                "User Registration & Login System\n"
+                "Session-based Authentication\n"
+                "Password Protection\n"
+                "Secure Route Handling\n"
+                "Clean & Responsive UI\n\n"
+                "Technologies Used: Python (Flask), HTML5, CSS3, Jinja2 Templating\n\n"
+                "This project showcases practical implementation of backend logic with Flask, frontend design with HTML/CSS, and smooth integration between user interface and server.")
+    return redirect(url_for('user_log'))
 
 @app.route('/logout', methods=['GET'])
 def user_logo():
-    email = request.args.get('email')
-    contact_number = request.args.get('contact_number')
-
-    if session.get('email') and session.get('email') == email:
+    if session.get('email'):
         session.clear()
-        return f"user logged out {email}"
-    if session.get('contact_number') and session.get('contact_number') == contact_number:
-        session.clear()
-        return f"user logged out {contact_number}"
-    return "user not logged in"
+    return redirect(url_for('user_log'))
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)

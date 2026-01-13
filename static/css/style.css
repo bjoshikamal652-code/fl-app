@@ -1,0 +1,137 @@
+body{
+  font-family: arial, sans-serif;
+  background: white;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  color: black;
+  text-align: center;
+  margin: 0;
+  margin-top: 60px;
+  margin-bottom: 80px;
+  font-size: 40px;
+  font-style: italic;
+}
+
+.page {
+  display: block;
+  visibility: visible;
+}
+
+#user_reg form,
+#user_log form {
+  margin: 0 auto;
+  width: 400px;
+  margin-bottom: 10px;
+  margin-top: 50px;
+  text-align: center;
+}
+
+#user_reg input[type="text"],
+#user_reg input[type="password"],
+#user_log input[type="text"],
+#user_log input[type="password"] {
+  width: 300px;
+  height: 35px;
+  padding: 10px;
+  margin-bottom: 8px;
+  font-size: 18px;
+  box-sizing: border-box;
+}
+
+#user_reg button,
+#user_log button {
+  width: 300px;
+  height: 35px;
+  padding: 10px;
+  margin-top: 10px;
+  background: black;
+  color: white;
+  border: none;
+  margin-bottom: 1px;
+  cursor: pointer;
+}
+
+#user_reg button:hover,
+#user_log button:hover {
+  background: #333;
+}
+
+.login-link {
+  font-size: 14px;
+  margin-top: 0;
+  text-align: center;
+  clear: both;
+  outline: none;
+  color: inherit;
+}
+
+.login-link a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+.error-msg,
+.msg-error{
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  background: #ff4444;
+  color: white;
+  padding: 20px 40px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 9999;
+  animation: fadeInOut 5s ease-in-out forwards;
+}
+
+.success-msg{
+  text-align: center;
+  color: black;
+  color: black;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin: 20px auto;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -60%); }
+  10% { opacity: 1; transform: translate(-50%, -50%); }
+  90% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+#user_hom {
+  text-align: center;
+  margin-top: 150px;
+}
+
+#user_hom h1 {
+  margin: 0;
+  margin-bottom: 30px;
+}
+
+.logout-btn {
+  display: inline-block;
+  width: 200px;
+  padding: 12px;
+  background: black;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.logout-btn:hover {
+  background: #333;
+}
